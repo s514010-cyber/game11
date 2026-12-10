@@ -22,7 +22,7 @@
     .icon-btn:hover { border-color:#91ceff80;color:var(--cyan);background:#91ceff12; }
     .icon-btn svg { width:17px;height:17px; }
     .game-frame { position:relative; overflow:hidden; border:1px solid #8ca5dd35;border-radius:20px;background:#070b17;box-shadow:0 24px 80px #0008,0 0 50px #4e7bff0d; isolation:isolate; }
-    canvas { display:block;width:100%;height:auto;aspect-ratio:16/10;cursor:crosshair; }
+    canvas { display:block;width:100%;height:auto;aspect-ratio:16/10;cursor:crosshair;touch-action:none; }
     .scanlines { position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(transparent 50%,#0000000c 50%);background-size:100% 4px;opacity:.34; }
     .hud { position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px;z-index:2;pointer-events:none;text-shadow:0 2px 10px #000; }
     .hud-block { min-width:110px; }
@@ -57,6 +57,7 @@
     .fire-btn { width:72px;height:72px;border:1px solid #ff4f9a90;border-radius:50%;background:#ff4f9a25;color:#ff8ab8;font:700 11px 'Orbitron',sans-serif;letter-spacing:.08em;pointer-events:auto;touch-action:none;box-shadow:0 0 24px #ff4f9a18; }
     @media(max-width:650px) { body{padding:12px;} .topbar{padding-bottom:10px}.brand-sub{display:none}.hud{padding:12px}.hud-block{min-width:72px}.hud-label{font-size:8px}.bottom-row{font-size:9px}.touch-controls{display:flex}.game-frame{border-radius:14px}.dialog{transform:translateY(-12px)} }
     @media(max-width:420px) { .hud{padding:9px}.lives{font-size:13px;letter-spacing:2px}.touch-controls{inset:auto 10px 9px}.dpad{grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px 36px}.fire-btn{width:63px;height:63px} }
+    @media(max-width:800px),(pointer:coarse) { .touch-controls{display:flex} }
   </style>
 </head>
 <body>
@@ -108,6 +109,9 @@
     const scoreEl = document.getElementById('score'), waveEl = document.getElementById('wave'), livesEl = document.getElementById('lives');
     const overlay = document.getElementById('overlay'), titleEl = document.getElementById('title'), introEl = document.getElementById('intro'), eyebrowEl = document.getElementById('eyebrow'), startBtn = document.getElementById('startBtn'), hintEl = document.getElementById('hint');
     const keys = new Set();
+    const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+    const controlsHint = touchDevice ? '拖曳移動並射擊・或使用下方觸控按鈕' : '滑鼠移動・按住左鍵射擊　WASD／空白鍵亦可';
+    hintEl.textContent = controlsHint;
     let state = 'ready', score = 0, best = Number(localStorage.getItem('starbreaker-best') || 0), lives = 3, wave = 1;
     let player, bullets = [], enemies = [], asteroids = [], particles = [], stars = [], lastTime = 0, spawnTimer = 0, asteroidTimer = 2.5, fireTimer = 0, audioCtx = null, soundOn = true;
     const pointer = {x:W/2,y:H-86,active:false};
@@ -122,7 +126,7 @@
       overlay.classList.remove('hidden');
       if(mode==='paused'){eyebrowEl.textContent='MISSION PAUSED';titleEl.innerHTML='暫停<span>中</span>';introEl.textContent='準備好時，繼續守住防線。';startBtn.textContent='繼續遊戲';hintEl.innerHTML='<span class="keycap">P</span> 或點擊右上角繼續';}
       else if(mode==='over'){eyebrowEl.textContent='MISSION FAILED';titleEl.innerHTML='任務<span>結束</span>';introEl.innerHTML=`本次得分<br><strong>${String(score).padStart(6,'0')}</strong><br>最高紀錄 ${String(best).padStart(6,'0')}`;startBtn.textContent='再次出擊';hintEl.innerHTML='按下 <span class="keycap">ENTER</span> 重新開始';}
-      else {eyebrowEl.textContent='ARCADE SHOOTER';titleEl.innerHTML='星際<span>突圍</span>';introEl.textContent='突破敵方艦隊與隕石障礙，駕駛戰機守住最後的防線！';startBtn.textContent='開始任務';hintEl.textContent='滑鼠移動　按住左鍵射擊';}
+      else {eyebrowEl.textContent='ARCADE SHOOTER';titleEl.innerHTML='星際<span>突圍</span>';introEl.textContent='突破敵方艦隊與隕石障礙，駕駛戰機守住最後的防線！';startBtn.textContent='開始任務';hintEl.textContent=controlsHint;}
     }
     function shoot() { bullets.push({x:player.x-7,y:player.y-19,vx:-14,vy:-610,r:3},{x:player.x+7,y:player.y-19,vx:14,vy:-610,r:3}); tone(700,.045,'square',.012); }
     function spawnEnemy() { const type=Math.random()<Math.min(.24+wave*.015,.4)?'heavy':'scout'; const r=type==='heavy'?19:14; enemies.push({x:35+Math.random()*(W-70),y:-30,r,hp:type==='heavy'?3:1,maxHp:type==='heavy'?3:1,speed:(type==='heavy'?65:95)+Math.random()*45+wave*7,phase:Math.random()*6.28,drift:(Math.random()-.5)*55,type,shot:2+Math.random()*2}); }
@@ -159,15 +163,16 @@
       if(player){ctx.save();ctx.translate(player.x,player.y);if(player.invuln>0&&Math.floor(t*15)%2===0)ctx.globalAlpha=.35;ctx.shadowBlur=20;ctx.shadowColor='#4b9fe0';const flame=8+Math.random()*9;ctx.fillStyle='#ffae58';ctx.beginPath();ctx.moveTo(-7,12);ctx.lineTo(0,12+flame);ctx.lineTo(7,12);ctx.fill();const ship=ctx.createLinearGradient(0,-22,0,19);ship.addColorStop(0,'#f5fcff');ship.addColorStop(.45,'#91ceff');ship.addColorStop(1,'#3479b5');ctx.fillStyle=ship;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(6,-5);ctx.lineTo(20,11);ctx.lineTo(7,8);ctx.lineTo(0,17);ctx.lineTo(-7,8);ctx.lineTo(-20,11);ctx.lineTo(-6,-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#24557e';ctx.beginPath();ctx.ellipse(0,-3,3,7,0,0,Math.PI*2);ctx.fill();ctx.restore();}
       for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=8;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
     }
-    canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=Math.max(24,Math.min(W-24,(e.clientX-r.left)*W/r.width));pointer.y=Math.max(55,Math.min(H-24,(e.clientY-r.top)*H/r.height));pointer.active=true;});
-    canvas.addEventListener('pointerdown',e=>{if(e.button!==0||state!=='playing')return;e.preventDefault();keys.add('Space');canvas.setPointerCapture(e.pointerId);});
+    function updatePointerTarget(e){const r=canvas.getBoundingClientRect();pointer.x=Math.max(24,Math.min(W-24,(e.clientX-r.left)*W/r.width));pointer.y=Math.max(55,Math.min(H-24,(e.clientY-r.top)*H/r.height));pointer.active=true;}
+    canvas.addEventListener('pointermove',updatePointerTarget);
+    canvas.addEventListener('pointerdown',e=>{if(e.button!==0||state!=='playing')return;e.preventDefault();updatePointerTarget(e);keys.add('Space');canvas.setPointerCapture(e.pointerId);});
     const releasePointerFire=()=>keys.delete('Space');canvas.addEventListener('pointerup',releasePointerFire);canvas.addEventListener('pointercancel',releasePointerFire);
     startBtn.addEventListener('click',()=>{if(state==='paused'){state='playing';overlay.classList.add('hidden');lastTime=performance.now();requestAnimationFrame(loop);}else start();});
     document.getElementById('pauseBtn').addEventListener('click',()=>{if(state==='playing'||state==='paused')pause();});
     document.getElementById('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;document.getElementById('soundIcon').innerHTML=soundOn?'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/>';});
     window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys.add(e.code);if((e.code==='KeyP'||e.code==='Escape')&&(state==='playing'||state==='paused'))pause();if(e.code==='Enter'&&state==='over')start();});
     window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();if(state==='playing')pause();});
-    document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;const down=e=>{e.preventDefault();keys.add(k);btn.classList.add('active');};const up=e=>{e.preventDefault();keys.delete(k);btn.classList.remove('active');};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('pointercancel',up);});
+    document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;const down=e=>{e.preventDefault();pointer.active=false;keys.add(k);btn.classList.add('active');};const up=e=>{e.preventDefault();keys.delete(k);btn.classList.remove('active');};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('pointercancel',up);});
     draw(0);
   })();
   </script>
