@@ -7,27 +7,27 @@
   <title>星際突圍｜Arcade Shooter</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-    :root { color-scheme: dark; --cyan:#65f6ff; --pink:#ff4f9a; --ink:#080b16; --muted:#91a1ba; }
+    :root { color-scheme: dark; --cyan:#91ceff; --pink:#ff4f9a; --ink:#080b16; --muted:#91a1ba; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; color:#f4f7ff; font-family:'Noto Sans TC',sans-serif; background:radial-gradient(ellipse at 50% 0%,#18254b 0%,#0c1226 36%,#080b16 74%); overflow-x:hidden; }
     .shell { width:min(100%,1040px); }
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 4px 14px; }
     .brand { display:flex; align-items:center; gap:12px; }
-    .brand-mark { width:38px;height:38px;display:grid;place-items:center;border:1px solid #4cecf580;border-radius:12px;color:var(--cyan);background:#65f6ff10;box-shadow:0 0 24px #65f6ff20; }
+    .brand-mark { width:38px;height:38px;display:grid;place-items:center;border:1px solid #79bfff80;border-radius:12px;color:var(--cyan);background:#91ceff10;box-shadow:0 0 24px #91ceff20; }
     .brand-mark svg { width:22px; }
     .brand-name { font:700 14px 'Orbitron',sans-serif; letter-spacing:.14em; }
     .brand-sub { margin-top:3px;color:#8491aa;font-size:10px;letter-spacing:.2em; }
     .top-actions { display:flex;align-items:center;gap:8px; }
     .icon-btn { display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff08;color:#b7c5dd;cursor:pointer;transition:.2s; }
-    .icon-btn:hover { border-color:#65f6ff80;color:var(--cyan);background:#65f6ff12; }
+    .icon-btn:hover { border-color:#91ceff80;color:var(--cyan);background:#91ceff12; }
     .icon-btn svg { width:17px;height:17px; }
     .game-frame { position:relative; overflow:hidden; border:1px solid #8ca5dd35;border-radius:20px;background:#070b17;box-shadow:0 24px 80px #0008,0 0 50px #4e7bff0d; isolation:isolate; }
     canvas { display:block;width:100%;height:auto;aspect-ratio:16/10; }
     .scanlines { position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(transparent 50%,#0000000c 50%);background-size:100% 4px;opacity:.34; }
     .hud { position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px;z-index:2;pointer-events:none;text-shadow:0 2px 10px #000; }
     .hud-block { min-width:110px; }
-    .hud-label { color:#92a3c2;font:600 9px 'Orbitron',sans-serif;letter-spacing:.2em; }
-    .hud-value { margin-top:5px;font:700 clamp(15px,2vw,21px) 'Orbitron',sans-serif;letter-spacing:.05em; }
+    .hud-label { color:#315a7b;font:600 9px 'Orbitron',sans-serif;letter-spacing:.2em;text-shadow:0 1px 3px #ffffffb8; }
+    .hud-value { margin-top:5px;color:#173c5e;font:700 clamp(15px,2vw,21px) 'Orbitron',sans-serif;letter-spacing:.05em;text-shadow:0 1px 3px #ffffffb8; }
     .hud-center { text-align:center; }
     .hud-right { text-align:right; }
     .lives { color:var(--pink);letter-spacing:4px;font-size:17px; }
@@ -35,12 +35,13 @@
     .overlay.hidden { opacity:0;visibility:hidden;pointer-events:none; }
     .dialog { width:min(100%,450px);text-align:center; }
     .eyebrow { display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font:600 10px 'Orbitron',sans-serif;letter-spacing:.24em;text-transform:uppercase; }
-    .eyebrow::before,.eyebrow::after { content:'';width:22px;height:1px;background:#65f6ff70; }
-    h1 { margin:16px 0 8px;font:800 clamp(32px,7vw,62px) 'Noto Sans TC',sans-serif;letter-spacing:.07em;line-height:1.1;text-shadow:0 0 32px #65f6ff28; }
+    .eyebrow::before,.eyebrow::after { content:'';width:22px;height:1px;background:#91ceff70; }
+    h1 { margin:16px 0 8px;font:800 clamp(32px,7vw,62px) 'Noto Sans TC',sans-serif;letter-spacing:.07em;line-height:1.1;text-shadow:0 0 32px #91ceff28; }
+    h1 span { color:#b6ddff; }
     h1 span { color:var(--cyan); }
     .intro { margin:12px auto 22px;max-width:340px;color:#a9b5cb;font-size:14px;line-height:1.8; }
-    .primary-btn { min-width:190px;padding:14px 25px;border:0;border-radius:11px;color:#061016;background:linear-gradient(100deg,#65f6ff,#88ffdc);font:800 13px 'Orbitron','Noto Sans TC',sans-serif;letter-spacing:.13em;cursor:pointer;box-shadow:0 8px 30px #65f6ff30;transition:transform .2s,box-shadow .2s; }
-    .primary-btn:hover { transform:translateY(-2px);box-shadow:0 12px 36px #65f6ff50; }
+    .primary-btn { min-width:190px;padding:14px 25px;border:0;border-radius:11px;color:#061016;background:linear-gradient(100deg,#91ceff,#d0eaff);font:800 13px 'Orbitron','Noto Sans TC',sans-serif;letter-spacing:.13em;cursor:pointer;box-shadow:0 8px 30px #91ceff30;transition:transform .2s,box-shadow .2s; }
+    .primary-btn:hover { transform:translateY(-2px);box-shadow:0 12px 36px #91ceff50; }
     .secondary { display:block;margin:15px auto 0;color:#8f9cb2;font-size:11px; }
     .keycap { display:inline-grid;place-items:center;min-width:25px;height:24px;padding:0 6px;margin:0 2px;border:1px solid #7183a750;border-radius:5px;background:#ffffff0b;color:#dce7fc;font:600 10px 'Orbitron',sans-serif; }
     .game-over-score { margin:18px 0 24px;color:#aab8cf;font-size:13px;line-height:2; }
@@ -51,7 +52,7 @@
     .touch-controls { display:none;position:absolute;inset:auto 16px 15px;z-index:2;justify-content:space-between;align-items:end;pointer-events:none; }
     .dpad { display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px 42px;gap:3px;pointer-events:auto; }
     .touch-btn { border:1px solid #a5c3ff40;border-radius:12px;background:#101c34b8;color:#d8ecff;font-size:15px;touch-action:none;user-select:none; }
-    .touch-btn:active,.touch-btn.active { background:#65f6ff48;border-color:var(--cyan); }
+    .touch-btn:active,.touch-btn.active { background:#91ceff48;border-color:var(--cyan); }
     .up { grid-column:2; }.left { grid-column:1;grid-row:2; }.down { grid-column:2;grid-row:2; }.right { grid-column:3;grid-row:2; }
     .fire-btn { width:72px;height:72px;border:1px solid #ff4f9a90;border-radius:50%;background:#ff4f9a25;color:#ff8ab8;font:700 11px 'Orbitron',sans-serif;letter-spacing:.08em;pointer-events:auto;touch-action:none;box-shadow:0 0 24px #ff4f9a18; }
     @media(max-width:650px) { body{padding:12px;} .topbar{padding-bottom:10px}.brand-sub{display:none}.hud{padding:12px}.hud-block{min-width:72px}.hud-label{font-size:8px}.bottom-row{font-size:9px}.touch-controls{display:flex}.game-frame{border-radius:14px}.dialog{transform:translateY(-12px)} }
@@ -63,7 +64,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.8 9l6.7 3-6.7 2.8-2.8 6.7-2.8-6.7L2.5 12l6.7-3L12 2.5Z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></div>
-        <div><div class="brand-name">STARBREAKER</div><div class="brand-sub">星際防衛系統 // 01</div></div>
+        <div><div class="brand-name">STARBREAKER</div><div class="brand-sub">ARCADE // 01</div></div>
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="soundBtn" aria-label="切換音效" title="音效開／關"><svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
@@ -110,7 +111,7 @@
     let state = 'ready', score = 0, best = Number(localStorage.getItem('starbreaker-best') || 0), lives = 3, wave = 1;
     let player, bullets = [], enemies = [], particles = [], stars = [], lastTime = 0, spawnTimer = 0, fireTimer = 0, audioCtx = null, soundOn = true;
     document.getElementById('best').textContent = String(best).padStart(6,'0');
-    for (let i=0;i<110;i++) stars.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*1.5,r:.4+Math.random()*1.3,phase:Math.random()*6.28});
+    for (let i=0;i<150;i++) stars.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*1.5,r:.4+Math.random()*1.3,phase:Math.random()*6.28});
     function reset() { score=0; lives=3; wave=1; bullets=[]; enemies=[]; particles=[]; spawnTimer=.5; fireTimer=0; player={x:W/2,y:H-86,r:17,speed:310,invuln:0}; updateHud(); }
     function updateHud() { scoreEl.textContent=String(score).padStart(6,'0'); waveEl.textContent=String(wave).padStart(2,'0'); livesEl.textContent=Array.from({length:3},(_,i)=>i<lives?'◆':'◇').join(' '); }
     function tone(freq=440,duration=.07,type='sine',volume=.035) { if(!soundOn)return; try { audioCtx ||= new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration); } catch(_) {} }
@@ -137,21 +138,22 @@
       bullets=bullets.filter(b=>b.y>-20&&b.x>-20&&b.x<W+20);
       for(const e of enemies){e.phase+=dt*2;e.y+=e.speed*dt;e.x+=Math.sin(e.phase)*e.drift*dt;e.shot-=dt;if(e.shot<=0&&e.y>30&&e.y<H-140){e.shot=2.7+Math.random()*2.5;bullets.push({x:e.x,y:e.y+e.r,vx:(player.x-e.x)*.23,vy:230+wave*6,r:4,enemy:true});}}
       for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(e.y>H+30){enemies.splice(i,1);continue;}if(Math.hypot(e.x-player.x,e.y-player.y)<e.r+player.r*.7){enemies.splice(i,1);burst(e.x,e.y,'#ff745e',14);hitPlayer();if(state!=='playing')return;}}
-      for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];if(b.enemy){if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+player.r*.55){bullets.splice(i,1);hitPlayer();if(state!=='playing')return;}continue;}for(let j=enemies.length-1;j>=0;j--){const e=enemies[j];if(Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){bullets.splice(i,1);e.hp--;burst(b.x,b.y,'#65f6ff',4);if(e.hp<=0){enemies.splice(j,1);score+=e.type==='heavy'?180:100;wave=1+Math.floor(score/1200);updateHud();burst(e.x,e.y,e.type==='heavy'?'#ff4f9a':'#ffb36b',e.type==='heavy'?22:14);tone(190+Math.random()*90,.1,'triangle',.025);}break;}}}
+      for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];if(b.enemy){if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+player.r*.55){bullets.splice(i,1);hitPlayer();if(state!=='playing')return;}continue;}for(let j=enemies.length-1;j>=0;j--){const e=enemies[j];if(Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){bullets.splice(i,1);e.hp--;burst(b.x,b.y,'#91ceff',4);if(e.hp<=0){enemies.splice(j,1);score+=e.type==='heavy'?180:100;wave=1+Math.floor(score/1200);updateHud();burst(e.x,e.y,e.type==='heavy'?'#ff4f9a':'#ffb36b',e.type==='heavy'?22:14);tone(190+Math.random()*90,.1,'triangle',.025);}break;}}}
       for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.vy*=.985;p.life-=dt;}particles=particles.filter(p=>p.life>0);
     }
     function draw(t) {
-      const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1125');g.addColorStop(.55,'#091226');g.addColorStop(1,'#080c1a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-      ctx.save();ctx.strokeStyle='#5e8bdf0b';ctx.lineWidth=1;for(let x=0;x<W;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.restore();
-      for(const s of stars){const a=.35+.55*(.5+.5*Math.sin(t*1.5+s.phase));ctx.fillStyle=`rgba(170,215,255,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r*s.z,0,Math.PI*2);ctx.fill();}
-      // distant nebulae
-      const ng=ctx.createRadialGradient(760,265,2,760,265,250);ng.addColorStop(0,'#56377412');ng.addColorStop(1,'#56377400');ctx.fillStyle=ng;ctx.fillRect(450,0,510,550);
-      for(const b of bullets){ctx.save();ctx.shadowBlur=b.enemy?14:18;ctx.shadowColor=b.enemy?'#ff4f9a':'#65f6ff';ctx.fillStyle=b.enemy?'#ff7eaa':'#d4ffff';ctx.beginPath();if(b.enemy){ctx.arc(b.x,b.y,b.r,0,Math.PI*2);}else{ctx.roundRect(b.x-b.r,b.y-10,b.r*2,18,4);}ctx.fill();ctx.restore();}
-      for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.shadowBlur=20;ctx.shadowColor=e.type==='heavy'?'#ff4f9a':'#ff9367';ctx.fillStyle=e.type==='heavy'?'#ed5180':'#ff8b61';ctx.strokeStyle='#ffe0e7';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,e.r+3);ctx.lineTo(-e.r*.82,-e.r*.35);ctx.lineTo(-e.r*.25,-e.r*.08);ctx.lineTo(0,-e.r);ctx.lineTo(e.r*.25,-e.r*.08);ctx.lineTo(e.r*.82,-e.r*.35);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff2f5';ctx.fillRect(-2,-4,4,5);if(e.maxHp>1){ctx.shadowBlur=0;ctx.fillStyle='#ffffff30';ctx.fillRect(-e.r,-e.r-8,e.r*2,3);ctx.fillStyle='#ff6c9d';ctx.fillRect(-e.r,-e.r-8,e.r*2*e.hp/e.maxHp,3);}ctx.restore();}
-      if(player){ctx.save();ctx.translate(player.x,player.y);if(player.invuln>0&&Math.floor(t*15)%2===0)ctx.globalAlpha=.35;ctx.shadowBlur=25;ctx.shadowColor='#65f6ff';const flame=8+Math.random()*9;ctx.fillStyle='#ffb34f';ctx.beginPath();ctx.moveTo(-7,12);ctx.lineTo(0,12+flame);ctx.lineTo(7,12);ctx.fill();const ship=ctx.createLinearGradient(0,-22,0,19);ship.addColorStop(0,'#e7ffff');ship.addColorStop(.45,'#66f6ff');ship.addColorStop(1,'#2688d2');ctx.fillStyle=ship;ctx.strokeStyle='#e8ffff';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(6,-5);ctx.lineTo(20,11);ctx.lineTo(7,8);ctx.lineTo(0,17);ctx.lineTo(-7,8);ctx.lineTo(-20,11);ctx.lineTo(-6,-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#132a52';ctx.beginPath();ctx.ellipse(0,-3,3,7,0,0,Math.PI*2);ctx.fill();ctx.restore();}
-      for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=10;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
-    }
-    startBtn.addEventListener('click',()=>{if(state==='paused'){state='playing';overlay.classList.add('hidden');lastTime=performance.now();requestAnimationFrame(loop);}else start();});
+      const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#dff3ff');sky.addColorStop(.58,'#b9e0fa');sky.addColorStop(1,'#8fc7ee');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+      // Soft blue grid gives the flat arena a clean arcade feel.
+      ctx.save();ctx.strokeStyle='rgba(45,108,162,.11)';ctx.lineWidth=1;
+      for(let x=0;x<=W;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+      for(let y=0;y<=H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+      ctx.restore();
+      for(const s of stars){const a=.18+.35*(.5+.5*Math.sin(t*1.5+s.phase));ctx.fillStyle=`rgba(23,72,119,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r*s.z,0,Math.PI*2);ctx.fill();}
+      for(const b of bullets){ctx.save();ctx.shadowBlur=b.enemy?12:14;ctx.shadowColor=b.enemy?'#ff4f9a':'#438fd1';ctx.fillStyle=b.enemy?'#ff4f9a':'#eef9ff';ctx.strokeStyle=b.enemy?'#9f2f64':'#438fd1';ctx.lineWidth=1.5;ctx.beginPath();if(b.enemy)ctx.arc(b.x,b.y,b.r,0,Math.PI*2);else ctx.roundRect(b.x-b.r,b.y-10,b.r*2,18,4);ctx.fill();ctx.stroke();ctx.restore();}
+      for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.shadowBlur=15;ctx.shadowColor=e.type==='heavy'?'#ff4f9a':'#ff9367';ctx.fillStyle=e.type==='heavy'?'#d94d7d':'#f27f59';ctx.strokeStyle='#fff0f5';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,e.r+3);ctx.lineTo(-e.r*.82,-e.r*.35);ctx.lineTo(-e.r*.25,-e.r*.08);ctx.lineTo(0,-e.r);ctx.lineTo(e.r*.25,-e.r*.08);ctx.lineTo(e.r*.82,-e.r*.35);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff3f5';ctx.beginPath();ctx.ellipse(0,-3,2.5,4.5,0,0,Math.PI*2);ctx.fill();if(e.maxHp>1){ctx.shadowBlur=0;ctx.fillStyle='#204d72';ctx.fillRect(-e.r,-e.r-8,e.r*2,3);ctx.fillStyle='#e8467b';ctx.fillRect(-e.r,-e.r-8,e.r*2*e.hp/e.maxHp,3);}ctx.restore();}
+      if(player){ctx.save();ctx.translate(player.x,player.y);if(player.invuln>0&&Math.floor(t*15)%2===0)ctx.globalAlpha=.35;ctx.shadowBlur=20;ctx.shadowColor='#4b9fe0';const flame=8+Math.random()*9;ctx.fillStyle='#ffae58';ctx.beginPath();ctx.moveTo(-7,12);ctx.lineTo(0,12+flame);ctx.lineTo(7,12);ctx.fill();const ship=ctx.createLinearGradient(0,-22,0,19);ship.addColorStop(0,'#f5fcff');ship.addColorStop(.45,'#91ceff');ship.addColorStop(1,'#3479b5');ctx.fillStyle=ship;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(6,-5);ctx.lineTo(20,11);ctx.lineTo(7,8);ctx.lineTo(0,17);ctx.lineTo(-7,8);ctx.lineTo(-20,11);ctx.lineTo(-6,-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#24557e';ctx.beginPath();ctx.ellipse(0,-3,3,7,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+      for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=8;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
+    }    startBtn.addEventListener('click',()=>{if(state==='paused'){state='playing';overlay.classList.add('hidden');lastTime=performance.now();requestAnimationFrame(loop);}else start();});
     document.getElementById('pauseBtn').addEventListener('click',()=>{if(state==='playing'||state==='paused')pause();});
     document.getElementById('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;document.getElementById('soundIcon').innerHTML=soundOn?'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/>';});
     window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys.add(e.code);if((e.code==='KeyP'||e.code==='Escape')&&(state==='playing'||state==='paused'))pause();if(e.code==='Enter'&&state==='over')start();});
